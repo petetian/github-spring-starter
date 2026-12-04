@@ -36,8 +36,8 @@
 	</properties>
 	<dependencies>
 		<dependency>
-			<groupId>com.github</groupId>
-			<artifactId>copilot-sdk-java</artifactId>
+			<groupId>com.microsoft</groupId>
+			<artifactId>copilot-sdk</artifactId>
 			<version>${copilot-sdk.version}</version>
 		</dependency>
 		<dependency>

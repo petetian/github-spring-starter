@@ -1,7 +1,9 @@
 package com.example.copilot.config;
 
-import com.github.copilot.CopilotClient;
-import com.github.copilot.rpc.CopilotClientOptions;
+import com.microsoft.copilot.CopilotClient;
+import com.microsoft.copilot.rpc.CopilotClientMode;
+import com.microsoft.copilot.rpc.CopilotClientOptions;
+import com.microsoft.copilot.rpc.RuntimeConnection;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.util.StringUtils;
@@ -11,9 +13,9 @@ public class CopilotConfiguration {
 
 	@Bean(destroyMethod = "close")
 	CopilotClient copilotClient(CopilotProperties properties) {
-		var options = new CopilotClientOptions();
+		var options = new CopilotClientOptions().setMode(CopilotClientMode.CODING_AGENT);
 		if (StringUtils.hasText(properties.getCliPath())) {
-			options.setCliPath(properties.getCliPath());
+			options.setRuntime(RuntimeConnection.forSpawnedStdio(properties.getCliPath()));
 		}
 		return new CopilotClient(options);
 	}
