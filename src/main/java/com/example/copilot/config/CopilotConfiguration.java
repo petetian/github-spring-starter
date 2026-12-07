@@ -13,7 +13,9 @@ public class CopilotConfiguration {
 
 	@Bean(destroyMethod = "close")
 	CopilotClient copilotClient(CopilotProperties properties) {
-		var options = new CopilotClientOptions().setMode(CopilotClientMode.CODING_AGENT);
+		var options = new CopilotClientOptions()
+				.setMode(CopilotClientMode.CODING_AGENT)
+				.setRuntime(RuntimeConnection.forSpawnedStdio("copilot"));
 		if (StringUtils.hasText(properties.getCliPath())) {
 			options.setRuntime(RuntimeConnection.forSpawnedStdio(properties.getCliPath()));
 		}
