@@ -1,11 +1,11 @@
 # GitHub Copilot SDK with Spring Boot
 
-A minimal REST API using the official GitHub Copilot SDK for Java with Spring Boot 4.1.
+A minimal REST API using the official GitHub Copilot SDK for Java 2.0.0 (`com.microsoft:copilot-sdk`) with Spring Boot 4.2.0.
 
 ## Prerequisites
 
-- JDK 25 (Java 17 or later is supported by the SDK)
-- GitHub Copilot CLI 1.0.55-5 or later, installed and authenticated
+- JDK 25 to build and run this project
+- GitHub Copilot CLI, installed and authenticated (currently installed version: 1.0.122)
 
 Verify/update the CLI before starting the application:
 
@@ -15,7 +15,7 @@ copilot update
 copilot
 ```
 
-## Run in Powershell
+## Run in PowerShell
 
 ```powershell
 .\mvnw.cmd spring-boot:run
@@ -30,19 +30,25 @@ Invoke-RestMethod -Method Post `
   -Body '{"prompt":"Explain Java records in one sentence."}'
 ```
 
-The endpoint rejects Copilot permission requests by default, preventing prompts from authorizing tool actions.
+The endpoint accepts a non-blank `prompt` of up to 20,000 characters and returns JSON with a `content` field:
 
-The application uses SDK 2.0 (`com.microsoft:copilot-sdk`) in `CODING_AGENT` mode.
+```json
+{"content":"The assistant's response."}
+```
+
+Each request creates a new session, waits for an assistant response, and closes the session. Conversation history is not shared between requests. Copilot permission requests are rejected by default, preventing prompts from authorizing tool actions.
+
+The application uses `CODING_AGENT` mode and spawns the Copilot CLI over stdio, using `copilot` from PATH unless a custom CLI path is configured.
 
 ## Configuration
 
-```properties
-# Optional; when omitted, the Copilot CLI chooses its default model.
-github.copilot.model=gpt-5.4
+No model is configured by default; the application uses the Copilot CLI's default model.
 
+```properties
 # Optional path when copilot is not available on PATH.
 github.copilot.cli-path=C:/path/to/copilot.exe
 
+# Timeout for waiting for an assistant response; defaults to 60 seconds.
 github.copilot.timeout=60s
 ```
 
