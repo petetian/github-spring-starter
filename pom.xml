@@ -10,7 +10,7 @@
 	</parent>
 	<groupId>com.example</groupId>
 	<artifactId>github-copilot-spring</artifactId>
-	<version>0.0.1-SNAPSHOT</version>
+	<version>1.0.0</version>
 	<name>github-copilot-spring</name>
 	<description>GitHub Copilot SDK integration with Spring Boot</description>
 	<url/>
@@ -36,8 +36,8 @@
 	</properties>
 	<dependencies>
 		<dependency>
-			<groupId>com.github</groupId>
-			<artifactId>copilot-sdk-java</artifactId>
+			<groupId>com.microsoft</groupId>
+			<artifactId>copilot-sdk</artifactId>
 			<version>${copilot-sdk.version}</version>
 		</dependency>
 		<dependency>

@@ -32,6 +32,8 @@ Invoke-RestMethod -Method Post `
 
 The endpoint rejects Copilot permission requests by default, preventing prompts from authorizing tool actions.
 
+The application uses SDK 2.0 (`com.microsoft:copilot-sdk`) in `CODING_AGENT` mode.
+
 ## Configuration
 
 ```properties
